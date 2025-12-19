@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartão de Natal e Próspero 2026 - P.Volker</title>
+    <style>
+        :root {
+            --bg-color: #fdfcf0;
+            --paper-color: #ffffff;
+            --accent-red: #8b0000;
+            --accent-green: #1a3c34;
+            --accent-gold: #b8860b;
+            --christmas-red: #a31621;
+            --text-main: #2c2c2c;
+            --text-secondary: #5a5a5a;
+            --border-color: #d4af37;
+            --transition-speed: 0.8s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            background: radial-gradient(circle at center, #fdfcf0 0%, #e2dac2 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--text-main);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.04;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3BaseFilter id='noiseFilter'%3BfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .card-frame {
+            position: relative;
+            width: 90vw;
+            max-width: 500px;
+            height: 80vh;
+            max-height: 700px;
+            background: var(--paper-color);
+            border: 8px double var(--border-color);
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 4px;
+        }
+
+        .card-frame::after, .card-frame::before {
+            content: "❦";
+            position: absolute;
+            color: var(--border-color);
+            font-size: 2rem;
+            opacity: 0.5;
+        }
+        .card-frame::before { top: 10px; left: 15px; }
+        .card-frame::after { bottom: 10px; right: 15px; transform: rotate(180deg); }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-family: "Georgia", serif;
+            color: var(--accent-red);
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: normal;
+        }
+
+        .calendar-stack {
+            position: relative;
+            flex-grow: 1;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            perspective: 1000px;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 85%;
+            height: 90%;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 2px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 30px 20px;
+            transition: transform var(--transition-speed) ease-in-out, opacity var(--transition-speed), z-index 0s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Capa Especial */
+        .leaf.cover {
+            background: var(--christmas-red);
+            border: 4px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding-top: 50px;
+        }
+
+        .leaf.cover::before {
+            display: none; /* Sem furos de calendário na capa */
+        }
+
+        .cover-title {
+            font-family: "Georgia", serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cover-subtitle {
+            font-family: "Georgia", serif;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .cover-icon {
+            width: 150px;
+            height: 150px;
+            fill: var(--accent-gold);
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.4));
+        }
+
+        /* Efeito de Calendário de Folhinha */
+        .leaf:not(.cover)::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 12px;
+            background: radial-gradient(circle, #444 4px, transparent 5px) 0 0 / 30px 100%;
+            opacity: 0.3;
+        }
+
+        .leaf-month {
+            font-family: "Georgia", serif;
+            font-size: 1.2rem;
+            color: var(--accent-green);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .leaf-year {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .leaf-pair {
+            font-family: "Georgia", serif;
+            font-size: 1.1rem;
+            color: var(--accent-red);
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            width: 100%;
+        }
+
+        .leaf-wisdom {
+            font-family: serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: var(--text-main);
+            max-width: 240px;
+        }
+
+        .leaf.exit {
+            transform: translateY(-120%) rotate(-10deg) scale(0.9) !important;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .controls {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .counter {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-family: monospace;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        button {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--accent-green);
+            padding: 5px 12px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            border-radius: 2px;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        #final-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            z-index: 100;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+        }
+
+        #final-screen.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .final-message {
+            font-family: "Georgia", serif;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: var(--accent-red);
+            max-width: 320px;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-family: "Georgia", serif;
+            color: var(--accent-green);
+            font-style: italic;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 15px;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-align: center;
+            width: 90%;
+        }
+
+        .bg-element {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            :root {
+                --transition-speed: 0.1s;
+            }
+            .leaf.exit {
+                transform: translateY(0);
+                display: none;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .card-frame {
+                height: 90vh;
+            }
+            .leaf-wisdom {
+                font-size: 0.95rem;
+            }
+            .cover-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+
+    <svg class="bg-element" style="top: 10%; left: 5%;" width="40" height="40" viewBox="0 0 24 24" fill="var(--accent-gold)">
+        <path d="M12 2l2.4 7.2h7.6l-6.1 4.5 2.3 7.3-6.2-4.5-6.2 4.5 2.3-7.3-6.1-4.5h7.6z"/>
+    </svg>
+    <svg class="bg-element" style="bottom: 15%; right: 8%;" width="30" height="30" viewBox="0 0 24 24" fill="var(--accent-gold)">
+        <path d="M12 2l2.4 7.2h7.6l-6.1 4.5 2.3 7.3-6.2-4.5-6.2 4.5 2.3-7.3-6.1-4.5h7.6z"/>
+    </svg>
+
+    <main class="card-frame" role="region" aria-label="Cartão de Natal e Sabedoria 2026">
+        <header>
+            <h1 id="main-title">Calendário de Sabedorias</h1>
+        </header>
+
+        <div id="calendar-stack" class="calendar-stack">
+            <!-- Folhas serão injetadas pelo JS -->
+        </div>
+
+        <div class="controls">
+            <div id="counter" class="counter">Apresentação</div>
+            <div class="buttons">
+                <button id="btn-prev" onclick="manualPrev()" aria-label="Mês Anterior">Anterior</button>
+                <button id="btn-toggle" onclick="togglePlay()" aria-label="Pausar ou Continuar">Pausar</button>
+                <button id="btn-next" onclick="manualNext()" aria-label="Próximo Mês">Próximo</button>
+            </div>
+        </div>
+
+        <div id="final-screen">
+            <div class="final-message">
+                "Feliz Natal,  e Próspero Ano Novo.<br/>Que 2026 seja um ano que você esteja sempre mais próximo de sábios e, por isso mesmo, pleno de sabedoria.<br/><br/>É o que desejo para você e sua Família."
+            </div>
+            <div class="signature">P.Volker.</div>
+            <button onclick="restart()" style="margin-top: 40px;">Rever Calendário</button>
+            <div class="footer">©Copyright 2025 - MDH - versão 1.0. Desenvolvido por PVolker</div>
+        </div>
+    </main>
+
+    <script>
+        const DATA = [
+            { type: "cover", title: "Além de um Feliz Natal, desejo que cada mês do ano de 2026 seja pleno de:", subtitle: "" },
+            { mes: "Janeiro", palavra: "Autonomia", filosofo: "Castoriadis", sabedoria: "Pensamos·que o desejo de autonomia tende fatalmente a emergir onde existem pessoas  e história, porque, como a consciência, o objetivo de autonomia é o destino do humano" },
+            { mes: "Fevereiro", palavra: "Integridade", filosofo: "Spinoza", sabedoria: "Agir em conformidade com a própria potência é preservar a essência sem sucumbir a paixões externas." },
+            { mes: "Março", palavra: "Consciência", filosofo: "Arendt", sabedoria: "O pensar é o diálogo silencioso do eu consigo mesmo, permitindo distinguir o agir do mero processar." },
+            { mes: "Abril", palavra: "Intuição", filosofo: "Bergson", sabedoria: "Apreender a duração real exige desviar-se da análise espacial para sentir o fluxo contínuo da vida." },
+            { mes: "Maio", palavra: "Lucidez", filosofo: "Merleau-Ponty", sabedoria: "Perceber o mundo é habitar o corpo como ponto de encontro entre a subjetividade e a exterioridade bruta." },
+            { mes: "Junho", palavra: "Discernimento", filosofo: "Aristóteles", sabedoria: "A escolha equilibrada situa-se no reconhecimento da justa medida entre os extremos de uma ação." },
+            { mes: "Julho", palavra: "Ética", filosofo: "Platão", sabedoria: "Orientar a conduta pelo Bem supremo é converter o olhar das sombras mutáveis para as formas permanentes." },
+            { mes: "Agosto", palavra: "Coerência", filosofo: "Hegel", sabedoria: "A verdade reside na totalidade do sistema, onde cada contradição é um estágio necessário da razão." },
+            { mes: "Setembro", palavra: "Clareza", filosofo: "Descartes", sabedoria: "A evidência surge quando o pensamento se livra de preconceitos, retendo apenas o que se apresenta com distinção." },
+            { mes: "Outubro", palavra: "Atenção", filosofo: "Damásio", sabedoria: "O foco deliberado é ancorado pelas emoções, que sinalizam o valor biológico daquilo que se escolhe observar." },
+            { mes: "Novembro", palavra: "Reflexividade", filosofo: "Dupuy", sabedoria: "Antecipar o futuro exige compreender como nossas previsões alteram o presente que as produz." },
+            { mes: "Dezembro", palavra: "Autodeterminação", filosofo: "Sartre", sabedoria: "A existência precede a essência, tornando cada indivíduo o único responsável pela definição de si." }
+        ];
+
+        let currentIndex = 0;
+        let isPlaying = true;
+        let timer = null;
+        const stackEl = document.getElementById('calendar-stack');
+        const counterEl = document.getElementById('counter');
+        const btnToggle = document.getElementById('btn-toggle');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const finalScreen = document.getElementById('final-screen');
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefersReducedMotion) {
+            isPlaying = false;
+        }
+
+        function init() {
+            renderStack();
+            updateControls();
+            if (isPlaying) startTimer();
+        }
+
+        function renderStack() {
+            stackEl.innerHTML = '';
+            for (let i = DATA.length - 1; i >= currentIndex; i--) {
+                const item = DATA[i];
+                const leaf = document.createElement('div');
+                leaf.id = `leaf-${i}`;
+                
+                if (item.type === "cover") {
+                    leaf.className = 'leaf cover';
+                    leaf.innerHTML = `
+                        <div class="cover-title">${item.title}</div>
+                        <div class="cover-subtitle">${item.subtitle}</div>
+                        <svg class="cover-icon" viewBox="0 0 24 24">
+                            <path d="M12 2l-1.5 4h3L12 2zm-1.5 4H6l5 5H7l5 5H8l4 6 4-6h-4l5-5h-4l5-5h-4.5zM11 20h2v2h-2v-2z"/>
+                        </svg>
+                        <div style="font-size: 0.9rem; letter-spacing: 3px;">2026</div>
+                    `;
+                } else {
+                    leaf.className = 'leaf';
+                    leaf.innerHTML = `
+                        <div class="leaf-month">${item.mes}</div>
+                        <div class="leaf-year">2026</div>
+                        <div class="leaf-pair">${item.palavra} — ${item.filosofo}</div>
+                        <div class="leaf-wisdom">${item.sabedoria}</div>
+                    `;
+                }
+                
+                const offset = (i - currentIndex) * 3;
+                const rotate = (i % 2 === 0 ? 0.8 : -0.8) * (i - currentIndex);
+                leaf.style.zIndex = DATA.length - i;
+                leaf.style.transform = `translateY(${offset}px) rotate(${rotate}deg)`;
+
+                stackEl.appendChild(leaf);
+            }
+        }
+
+        function nextLeaf() {
+            if (currentIndex >= DATA.length) {
+                showFinal();
+                return;
+            }
+
+            const currentLeaf = document.getElementById(`leaf-${currentIndex}`);
+            if (currentLeaf) {
+                currentLeaf.classList.add('exit');
+            }
+
+            currentIndex++;
+            
+            setTimeout(() => {
+                if (currentIndex >= DATA.length) {
+                    showFinal();
+                } else {
+                    updateControls();
+                    updateStackPositions();
+                }
+            }, prefersReducedMotion ? 0 : 800);
+        }
+
+        function updateStackPositions() {
+            for (let i = currentIndex; i < DATA.length; i++) {
+                const leaf = document.getElementById(`leaf-${i}`);
+                if (leaf) {
+                    const offset = (i - currentIndex) * 3;
+                    const rotate = (i % 2 === 0 ? 0.8 : -0.8) * (i - currentIndex);
+                    leaf.style.transform = `translateY(${offset}px) rotate(${rotate}deg)`;
+                }
+            }
+        }
+
+        function manualNext() {
+            pause();
+            nextLeaf();
+        }
+
+        function manualPrev() {
+            if (currentIndex <= 0) return;
+            pause();
+            
+            currentIndex--;
+            const prevLeaf = document.getElementById(`leaf-${currentIndex}`);
+            if (prevLeaf) {
+                prevLeaf.classList.remove('exit');
+                updateStackPositions();
+                updateControls();
+            }
+        }
+
+        function togglePlay() {
+            if (isPlaying) {
+                pause();
+            } else {
+                if (currentIndex >= DATA.length) {
+                    restart();
+                } else {
+                    resume();
+                }
+            }
+        }
+
+        function pause() {
+            isPlaying = false;
+            clearInterval(timer);
+            btnToggle.textContent = "Continuar";
+        }
+
+        function resume() {
+            isPlaying = true;
+            btnToggle.textContent = "Pausar";
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timer);
+            const item = DATA[currentIndex];
+            // Cover page stays longer (4-5 seconds), all other pages very fast (1-1.5 seconds)
+            const interval = (item && item.type === "cover") ? (4000 + Math.random() * 1000) : (1000 + Math.random() * 500);
+            timer = setInterval(() => {
+                nextLeaf();
+            }, interval);
+        }
+
+        function updateControls() {
+            const item = DATA[currentIndex];
+            if (item && item.type === "cover") {
+                counterEl.textContent = "Apresentação";
+            } else {
+                const monthNum = currentIndex; // 1 para Jan, etc
+                counterEl.textContent = `Mês ${monthNum}/12`;
+            }
+            
+            btnPrev.disabled = currentIndex === 0;
+            btnNext.disabled = currentIndex >= DATA.length - 1;
+        }
+
+        function showFinal() {
+            clearInterval(timer);
+            isPlaying = false;
+            finalScreen.classList.add('active');
+            btnToggle.textContent = "Recomeçar";
+        }
+
+        function restart() {
+            currentIndex = 0;
+            finalScreen.classList.remove('active');
+            renderStack();
+            updateControls();
+            resume();
+        }
+
+        init();
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
